@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DiscreteLab connects discrete structures learning, real-world mathematical models, and a working university timetable generator.">
-  <title>DiscreteLab | From Discrete Structures to Real Solutions</title>
+  <meta name="description" content="DiscreteLab is an interactive GE 105 learning platform with mathematical labs, algorithm visualizations, proofs, real-world models and a university timetable prototype.">
+  <title>DiscreteLab | Discrete Structures, Made Interactive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,8 +17,12 @@
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
     <nav id="mainNav">
       <a href="#learn">Learn</a>
-      <a href="#real-world">Real-World Applications</a>
-      <a href="#timetable">Timetable Generator</a>
+      <a href="#labs">Interactive Labs</a>
+      <a href="#algorithms">Algorithms</a>
+      <a href="#real-world">Applications</a>
+      <a href="#timetable">Timetable</a>
+      <a href="#practice">Practice</a>
+      <a href="#testing">Testing</a>
       <a href="#about">About</a>
     </nav>
     <a class="nav-cta" href="#timetable">Try the application <span>↗</span></a>
@@ -36,34 +40,9 @@
         </div>
         <div class="hero-proof"><div class="proof-avatars"><span>∑</span><span>∩</span><span>G</span></div><p><strong>Learn it.</strong> <strong>Visualize it.</strong> <strong>Apply it.</strong></p></div>
       </div>
-      <div class="hero-visual" aria-label="Abstract network of connected mathematical structures">
-        <div class="visual-topline"><span>STRUCTURE → MODEL → SOLUTION</span><span class="live-dot">● INTERACTIVE LEARNING</span></div>
-        <div class="network-art">
-          <svg viewBox="0 0 560 410" role="img" aria-label="A network graph connecting mathematical concepts">
-            <defs><linearGradient id="lineGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7ac4d2"/><stop offset="1" stop-color="#6d83df"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-            <g stroke="url(#lineGlow)" stroke-width="1.7" opacity=".68" fill="none">
-              <path d="M90 95 L245 65 L390 110 L470 225 L355 335 L190 310 L90 95"/>
-              <path d="M245 65 L280 205 L390 110 M90 95 L280 205 L470 225 M190 310 L280 205 L355 335 M280 205 L390 110"/>
-              <path d="M90 95 L190 310 M245 65 L355 335" stroke-dasharray="5 8" opacity=".5"/>
-            </g>
-            <g filter="url(#glow)">
-              <circle cx="90" cy="95" r="13" fill="#83c9d2"/><circle cx="245" cy="65" r="10" fill="#718be4"/>
-              <circle cx="390" cy="110" r="15" fill="#83c9d2"/><circle cx="470" cy="225" r="10" fill="#718be4"/>
-              <circle cx="355" cy="335" r="13" fill="#83c9d2"/><circle cx="190" cy="310" r="10" fill="#718be4"/>
-              <circle cx="280" cy="205" r="21" fill="#b4a5f5"/>
-            </g>
-            <g fill="#e8eef7" font-family="DM Sans" font-size="12">
-              <text x="50" y="69">SETS</text><text x="220" y="35">LOGIC</text><text x="400" y="82">GRAPHS</text>
-              <text x="475" y="250">RULES</text><text x="350" y="370">ALGORITHMS</text><text x="145" y="345">RELATIONS</text>
-              <text x="251" y="210" font-size="13" font-weight="700">MODEL</text>
-            </g>
-          </svg>
-          <div class="floating-note note-a"><span class="note-symbol">∩</span><span><b>Set theory</b><small>Organize data</small></span></div>
-          <div class="floating-note note-b"><span class="note-symbol">◇</span><span><b>Graph theory</b><small>Resolve conflicts</small></span></div>
-          <div class="floating-note note-c"><span class="note-symbol">ƒ</span><span><b>Algorithms</b><small>Find a solution</small></span></div>
-        </div>
-        <div class="visual-footer"><span>MATHEMATICAL THINKING</span><span>01 / 03</span></div>
-      </div>
+      <div class="hero-visual theme-hero-art" aria-label="Animated three-dimensional mathematical structure">
+<div class="hero-art"><div class="ring"></div><div class="cube"><span>∑</span></div><div class="orbit-label ol1"><b>LOGIC</b>Reason with precision</div><div class="orbit-label ol2"><b>GRAPHS</b>Model connections</div><div class="orbit-label ol3"><b>ALGORITHMS</b>Turn ideas into steps</div></div>
+</div>
       <div class="hero-bottom"><span>AN INTERACTIVE COURSE PROJECT</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
 
@@ -109,10 +88,153 @@
       </div>
     </section>
 
+
+    <section class="section-wrap labs-section" id="labs">
+      <div class="section-heading">
+        <div><div class="eyebrow">02 / INTERACTIVE MATHEMATICAL LABS</div><h2>Experiment with <em>the mathematics.</em></h2></div>
+        <p>Change inputs, inspect outputs and test mathematical properties. Every result is calculated from the values entered in the lab.</p>
+      </div>
+      <div class="lab-tabs" role="tablist" aria-label="Mathematical laboratories">
+        <button class="lab-tab active" data-lab="truth">Logic & truth tables</button>
+        <button class="lab-tab" data-lab="sets">Set explorer</button>
+        <button class="lab-tab" data-lab="relations">Relations checker</button>
+        <button class="lab-tab" data-lab="graphs">Graph algorithms</button>
+        <button class="lab-tab" data-lab="trees">Tree visualizer</button>
+        <button class="lab-tab" data-lab="counting">Counting lab</button>
+      </div>
+
+      <article class="lab-panel active" data-panel="truth">
+        <div class="lab-intro"><span class="tag">LAB 01 · PROPOSITIONAL LOGIC</span><h3>Truth table generator</h3><p>Choose a logical operator and inspect all four possible input combinations. The output is evaluated using the definition of the selected operator.</p></div>
+        <div class="lab-controls">
+          <label>Operator<select id="truthOperator"><option value="AND">AND (∧)</option><option value="OR">OR (∨)</option><option value="XOR">Exclusive OR (⊕)</option><option value="IMPLIES">Implication (→)</option><option value="BICOND">Biconditional (↔)</option></select></label>
+          <label>Input A<select id="truthA"><option value="true">True</option><option value="false">False</option></select></label>
+          <label>Input B<select id="truthB"><option value="true">True</option><option value="false">False</option></select></label>
+        </div>
+        <div class="lab-output split-output"><div><span class="output-kicker">CURRENT RESULT</span><strong id="truthResult">TRUE</strong><small id="truthExplanation">Both propositions are true.</small></div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>A</th><th>B</th><th id="truthHeader">A ∧ B</th></tr></thead><tbody id="truthRows"></tbody></table></div>
+        </div>
+        <p class="math-note"><b>Definition:</b> A truth table lists the output of a compound proposition for every possible assignment of truth values to its variables. For two variables, there are 2² = 4 rows.</p>
+      </article>
+
+      <article class="lab-panel" data-panel="sets">
+        <div class="lab-intro"><span class="tag">LAB 02 · SET THEORY</span><h3>Set operations explorer</h3><p>Enter finite sets using comma-separated values. Explore union, intersection, difference and symmetric difference.</p></div>
+        <div class="lab-controls two-lab-fields">
+          <label>Set A<input id="setAInput" value="1, 2, 3, 4"></label>
+          <label>Set B<input id="setBInput" value="3, 4, 5, 6"></label>
+          <label>Universal set U<input id="setUInput" value="1, 2, 3, 4, 5, 6, 7"></label>
+          <label>Operation<select id="setOperation"><option value="union">Union (A ∪ B)</option><option value="intersection">Intersection (A ∩ B)</option><option value="difference">Difference (A − B)</option><option value="symmetric">Symmetric difference (A △ B)</option><option value="complement">Complement (U − A)</option></select></label>
+        </div>
+        <div class="set-visual" id="setVisual"><div class="venn-circle venn-a"><b>A</b><span id="vennOnlyA">1, 2</span></div><div class="venn-circle venn-b"><b>B</b><span id="vennOnlyB">5, 6</span></div><div class="venn-overlap" id="vennOverlap">3, 4</div></div>
+        <div class="lab-output"><span class="output-kicker">RESULTING SET</span><strong id="setResult">{3, 4}</strong><small id="setExplanation">Elements common to A and B.</small></div>
+        <p class="math-note"><b>Remember:</b> Sets contain distinct elements. Repeated input values are automatically treated as one element.</p>
+      </article>
+
+      <article class="lab-panel" data-panel="relations">
+        <div class="lab-intro"><span class="tag">LAB 03 · RELATIONS</span><h3>Relation properties checker</h3><p>Enter a finite set and ordered pairs in the relation. The checker tests reflexivity, symmetry, antisymmetry and transitivity against the mathematical definitions.</p></div>
+        <div class="lab-controls two-lab-fields">
+          <label>Underlying set<input id="relSet" value="1, 2, 3"></label>
+          <label>Ordered pairs<input id="relPairs" value="(1,1), (2,2), (3,3), (1,2), (2,3), (1,3)"></label>
+        </div>
+        <div class="lab-actions"><button class="button button-primary" id="checkRelationBtn">Check properties</button><span id="relationStatus" class="inline-status">Ready to check</span></div>
+        <div class="property-grid" id="relationResults"></div>
+        <p class="math-note"><b>Important distinction:</b> Antisymmetric does not mean “not symmetric”. A relation is antisymmetric when (a,b) and (b,a) together imply a = b.</p>
+      </article>
+
+      <article class="lab-panel" data-panel="graphs">
+        <div class="lab-intro"><span class="tag">LAB 04 · GRAPH THEORY</span><h3>Graph traversal & shortest path</h3><p>Define an undirected graph using edges such as A-B, B-C. Run breadth-first search (BFS), depth-first search (DFS), or find a shortest path in an unweighted graph.</p></div>
+        <div class="lab-controls two-lab-fields">
+          <label>Vertices<input id="graphVertices" value="A, B, C, D, E, F"></label>
+          <label>Edges<input id="graphEdges" value="A-B, A-C, B-D, C-D, C-E, D-F, E-F"></label>
+          <label>Start vertex<input id="graphStart" value="A" maxlength="8"></label>
+          <label>Target vertex<input id="graphTarget" value="F" maxlength="8"></label>
+        </div>
+        <div class="lab-actions"><button class="button button-primary" id="runBfsBtn">Run BFS</button><button class="button button-secondary" id="runDfsBtn">Run DFS</button><button class="button button-secondary" id="runPathBtn">Shortest path</button></div>
+        <div class="graph-canvas" id="graphCanvas" aria-label="Graph visualization"></div>
+        <div class="lab-output"><span class="output-kicker" id="graphOutputLabel">ALGORITHM OUTPUT</span><strong id="graphResult">A → B → C → D → E → F</strong><small id="graphExplanation">Traversal order will appear here.</small></div>
+        <p class="math-note"><b>Complexity:</b> With an adjacency-list representation, BFS and DFS run in O(|V| + |E|) time. BFS finds a shortest path when every edge has equal cost.</p>
+      </article>
+
+      <article class="lab-panel" data-panel="trees">
+        <div class="lab-intro"><span class="tag">LAB 05 · TREE STRUCTURES</span><h3>Binary search tree visualizer</h3><p>Build a binary search tree from entered numbers. Smaller values go left; larger values go right. Inspect the three standard depth-first traversals.</p></div>
+        <div class="lab-controls two-lab-fields">
+          <label>Values (comma-separated)<input id="treeValues" value="8, 3, 10, 1, 6, 14, 4, 7, 13"></label>
+          <label>Insert one value<input id="treeInsertValue" type="number" placeholder="e.g. 5"></label>
+        </div>
+        <div class="lab-actions"><button class="button button-primary" id="buildTreeBtn">Build tree</button><button class="button button-secondary" id="insertTreeBtn">Insert value</button></div>
+        <div class="tree-canvas" id="treeCanvas" aria-label="Binary search tree drawing"></div>
+        <div class="traversal-grid"><div><span>PREORDER</span><b id="preorderResult">—</b></div><div><span>INORDER</span><b id="inorderResult">—</b></div><div><span>POSTORDER</span><b id="postorderResult">—</b></div></div>
+        <p class="math-note"><b>Binary search tree property:</b> For each node, values in its left subtree are smaller and values in its right subtree are larger (for this visualizer, duplicate values are ignored).</p>
+      </article>
+
+      <article class="lab-panel" data-panel="counting">
+        <div class="lab-intro"><span class="tag">LAB 06 · COMBINATORICS</span><h3>Permutation & combination calculator</h3><p>Compare ordered arrangements with unordered selections. This calculator uses exact integer arithmetic for supported inputs.</p></div>
+        <div class="lab-controls two-lab-fields">
+          <label>Total objects (n)<input id="countN" type="number" min="0" max="100" value="6"></label>
+          <label>Objects selected (r)<input id="countR" type="number" min="0" max="100" value="2"></label>
+          <label>Calculation<select id="countMode"><option value="permutation">Permutation P(n,r)</option><option value="combination">Combination C(n,r)</option></select></label>
+        </div>
+        <div class="lab-output"><span class="output-kicker">EXACT RESULT</span><strong id="countResult">30</strong><small id="countFormula">P(6,2) = 6! / (6−2)! = 30</small></div>
+        <div class="whatif-box"><b>What-if experiment</b><p>Change n or r and observe how the number of possible outcomes changes. If order matters, use permutations; if order does not matter, use combinations.</p></div>
+      </article>
+    </section>
+
+    <section class="section-wrap algorithm-section" id="algorithms">
+      <div class="section-heading">
+        <div><div class="eyebrow">03 / ALGORITHM STUDIO</div><h2>Understand how <em>algorithms work.</em></h2></div>
+        <p>Watch a search or sorting method step through a finite example. These visual demonstrations support, but do not replace, mathematical analysis.</p>
+      </div>
+      <div class="algorithm-grid">
+        <article class="algorithm-card">
+          <span class="tag">SEARCHING · BINARY SEARCH</span><h3>Find a target in sorted data</h3>
+          <p>Binary search compares the target with the middle value and repeatedly discards half of the remaining range.</p>
+          <div class="lab-controls"><label>Sorted values<input id="searchValues" value="2, 5, 8, 12, 16, 23, 38, 56"></label><label>Target<input id="searchTarget" type="number" value="23"></label></div>
+          <button class="button button-primary" id="binarySearchBtn">Run binary search</button>
+          <div class="algorithm-output" id="searchOutput">Ready. Enter sorted values and a target.</div>
+          <small class="complexity-label">Time complexity: O(log n) · Requires sorted input</small>
+        </article>
+        <article class="algorithm-card">
+          <span class="tag">SORTING · BUBBLE SORT</span><h3>Watch values move into order</h3>
+          <p>Bubble sort repeatedly compares adjacent values and swaps them when they are in the wrong order.</p>
+          <label class="full-label">Values<input id="sortValues" value="7, 3, 9, 2, 5, 1"></label>
+          <button class="button button-primary" id="bubbleSortBtn">Run bubble sort</button>
+          <div class="sort-bars" id="sortBars" aria-label="Sorting visualization"></div>
+          <div class="algorithm-output" id="sortOutput">The sorted sequence will appear here.</div>
+          <small class="complexity-label">Time complexity: O(n²) in the average and worst cases</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="proof-section">
+      <div class="section-wrap">
+        <div class="section-heading light-heading">
+          <div><div class="eyebrow">04 / MATHEMATICAL REASONING</div><h2>Do not just see the result. <em>Justify it.</em></h2></div>
+          <p>Definitions, worked examples and proof outlines help distinguish a finite experiment from a mathematical argument that applies generally.</p>
+        </div>
+        <div class="proof-grid">
+          <article class="proof-card"><span class="tag">DEFINITION</span><h3>Handshake lemma</h3><p>In any finite undirected graph, the sum of all vertex degrees equals twice the number of edges.</p><div class="proof-formula">∑ deg(v) = 2|E|</div><small>Each edge contributes exactly two degree counts—one at each endpoint (a loop contributes two to the degree of its vertex).</small></article>
+          <article class="proof-card"><span class="tag">WORKED EXAMPLE</span><h3>Verify the lemma</h3><p>Consider a graph with edges AB, AC and BC. Each of A, B and C has degree 2.</p><div class="proof-formula">2 + 2 + 2 = 6 = 2 × 3</div><small>The total degree is 6 and the graph has 3 edges, so both sides are equal.</small></article>
+          <article class="proof-card"><span class="tag">PROOF IDEA</span><h3>Why it is always true</h3><p>Count the incidences between vertices and edges in two ways. Counting by vertices gives the sum of degrees. Counting by edges gives two incidences per edge.</p><div class="proof-formula">Therefore, ∑ deg(v) = 2|E|.</div><small>This is a general proof, not merely a conclusion from the three-vertex example.</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap practice-section" id="practice">
+      <div class="section-heading"><div><div class="eyebrow">05 / PRACTICE & SELF-TEST</div><h2>Check your <em>understanding.</em></h2></div><p>Try the questions before revealing the answer. Use the feedback to identify concepts that need another review.</p></div>
+      <div class="quiz-card">
+        <div class="quiz-top"><span class="tag">QUICK KNOWLEDGE CHECK</span><span id="quizProgress">QUESTION 1 OF 4</span></div>
+        <h3 id="quizQuestion">How many rows are in a truth table with three propositions?</h3>
+        <div class="quiz-options" id="quizOptions">
+          <button data-answer="6">6</button><button data-answer="8">8</button><button data-answer="9">9</button><button data-answer="12">12</button>
+        </div>
+        <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+        <div class="quiz-actions"><button class="button button-secondary" id="nextQuestionBtn" disabled>Next question →</button><span id="quizScore">Score: 0 / 4</span></div>
+      </div>
+    </section>
+
     <section class="real-section" id="real-world">
       <div class="section-wrap">
         <div class="section-heading light-heading">
-          <div><div class="eyebrow">02 / REAL-WORLD APPLICATIONS</div><h2>See the mathematics <em>at work.</em></h2></div>
+          <div><div class="eyebrow">06 / REAL-WORLD APPLICATIONS</div><h2>See the mathematics <em>at work.</em></h2></div>
           <p>Choose a familiar problem and follow the visual journey from real-world information to a mathematical model and then to a system decision.</p>
         </div>
         <div class="application-tabs" id="applicationTabs">
@@ -163,7 +285,7 @@
 
     <section class="section-wrap timetable-section" id="timetable">
       <div class="section-heading">
-        <div><div class="eyebrow">03 / YOUR WORKING APPLICATION</div><h2>Smart university <em>timetable.</em></h2></div>
+        <div><div class="eyebrow">07 / YOUR WORKING APPLICATION</div><h2>Smart university <em>timetable.</em></h2></div>
         <p>This is the practical application built for the project. Enter courses, teachers, rooms and time slots to create a conflict-checked timetable.</p>
       </div>
       <div class="project-banner">
@@ -221,10 +343,42 @@ Computer Fundamentals | Dr. Ahmed</textarea><small>Enter one course per line usi
       </div>
     </section>
 
+
+    <section class="section-wrap testing-section" id="testing">
+      <div class="section-heading"><div><div class="eyebrow">08 / TESTING & VIVA PREPARATION</div><h2>Verify the work. <em>Defend the reasoning.</em></h2></div><p>Use these sample checks before presenting. A successful demo should show both the output and the mathematical reason it is correct.</p></div>
+      <div class="testing-grid">
+        <div class="testing-table-wrap">
+          <h3>Core test cases</h3>
+          <table class="test-table"><thead><tr><th>Feature</th><th>Test input</th><th>Expected result</th></tr></thead><tbody>
+            <tr><td>Truth table</td><td>A = T, B = F, A → B</td><td>False</td></tr>
+            <tr><td>Set intersection</td><td>A = {1,2,3}, B = {2,3,4}</td><td>{2,3}</td></tr>
+            <tr><td>Relation</td><td>Equality on {1,2}</td><td>Reflexive, symmetric, antisymmetric, transitive</td></tr>
+            <tr><td>Graph path</td><td>A-B, B-C; start A, target C</td><td>A → B → C (2 edges)</td></tr>
+            <tr><td>Tree</td><td>Insert 8, 3, 10</td><td>Inorder: 3, 8, 10</td></tr>
+            <tr><td>Combinations</td><td>C(6,2)</td><td>15</td></tr>
+            <tr><td>Binary search</td><td>[2,5,8,12,16], target 12</td><td>Found at index 3</td></tr>
+          </tbody></table>
+        </div>
+        <div class="viva-panel">
+          <h3>Questions to prepare for</h3>
+          <ul>
+            <li>Why does a truth table with n propositions have 2ⁿ rows?</li>
+            <li>What is the difference between a relation being symmetric and antisymmetric?</li>
+            <li>Why does BFS find a shortest path in an unweighted graph?</li>
+            <li>Why does a tree with n vertices have n − 1 edges?</li>
+            <li>When should we use permutations instead of combinations?</li>
+            <li>Which assumptions and limitations does the timetable prototype have?</li>
+          </ul>
+          <div class="viva-reminder"><b>Be ready to explain:</b> input → mathematical model → algorithm → output → verification. Do not present a finite simulation as a proof of a general theorem.</div>
+        </div>
+      </div>
+    </section>
+
     <section class="about-section" id="about">
       <div class="section-wrap about-inner">
         <div><div class="eyebrow">ABOUT THIS PROJECT</div><h2>Discrete structures,<br><em>made visible.</em></h2></div>
-        <div><p>DiscreteLab is an interactive learning and demonstration website for GE 105 — Discrete Structures. It connects mathematical foundations with real-world examples and a practical timetable-generation prototype.</p><div class="about-meta"><span>COURSE <b>GE 105</b></span><span>PROGRAM <b>BS Artificial Intelligence</b></span><span>FORMAT <b>Interactive web project</b></span></div></div>
+        <div><p>DiscreteLab is an interactive learning and demonstration website for GE 105 — Discrete Structures. It connects mathematical foundations with real-world examples and a practical timetable-generation prototype.</p><div class="about-meta"><span>COURSE <b>GE 105</b></span><span>PROGRAM <b>BS Artificial Intelligence</b></span><span>FORMAT <b>Interactive web project</b></span></div>
+          <div class="rubric-evidence"><b>Competition evidence included</b><p>Course concepts · Definitions and notation · Proof reasoning · Worked examples · Algorithms · Interactive labs · Visualizations · What-if inputs · Real-world models · Responsive UX · Original project application · Testing and documentation</p></div></div>
       </div>
       <footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark">D<span>.</span></span><span>Discrete<span class="brand-light">Lab</span></span></a><span>LEARN · MODEL · APPLY</span><a href="#home">Back to top ↑</a></footer>
     </section>

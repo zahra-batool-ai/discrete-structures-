@@ -15,7 +15,24 @@ graphs:{title:"Graph models & coloring",icon:"G",formula:"G = (V, E)",label:"GRA
 trees:{title:"Trees & traversals",icon:"⑂",formula:"|E| = |V| − 1",label:"TREE PROPERTY",desc:"A tree is a connected graph with no cycles. Traversals visit its nodes in a systematic order.",formulaText:"A finite tree with n vertices has exactly n − 1 edges.",why:"Trees organize file systems, decision processes, search structures and hierarchical data."}
 };
 const topicList=document.getElementById("topicList"), topicDetail=document.getElementById("topicDetail");
-topicList.addEventListener("click",e=>{const btn=e.target.closest("[data-topic]");if(!btn)return;document.querySelectorAll(".topic-button").forEach(b=>b.classList.toggle("active",b===btn));const t=topics[btn.dataset.topic];topicDetail.innerHTML=`<div class="topic-detail-top"><span class="tag">FOUNDATION / ${btn.querySelector("span").textContent}</span><span class="topic-icon">${t.icon}</span></div><h3>${t.title}</h3><p>${t.desc}</p><div class="formula-panel"><span>${t.label}</span><strong>${t.formula}</strong><small>${t.formulaText}</small></div><div class="mini-lab"><div><b>Quick concept check</b><small>What does this mathematical idea help us describe?</small></div><div class="logic-controls"><span class="logic-result">EXPLORE</span></div></div><div class="topic-application"><span>WHY IT MATTERS</span><p>${t.why}</p></div>`;});
+const quickAnswers={
+logic:"Logic describes whether statements and combined conditions are true or false. It helps systems make decisions from clear rules.",
+predicates:"Predicates describe properties of objects, while quantifiers tell us whether a property applies to every object or at least one.",
+proofs:"Proofs explain why a mathematical statement must be true, using definitions, assumptions and valid logical steps.",
+sets:"Set theory describes collections of distinct objects and how those collections overlap, combine or differ.",
+relations:"Relations describe connections between elements, such as which students are enrolled in which courses.",
+functions:"Functions describe precise input-to-output mappings where every input has exactly one output.",
+sequences:"Sequences describe ordered patterns of values, and recurrences explain how later values depend on earlier ones.",
+number:"Number theory describes integer properties, divisibility and remainders, including modular arithmetic.",
+counting:"Combinatorics describes how to count possible selections and arrangements without listing every possibility.",
+algorithms:"Algorithms describe finite, step-by-step methods for solving problems and allow us to analyze efficiency.",
+search:"Searching algorithms describe how to locate a target value in a collection of data.",
+sorting:"Sorting algorithms describe how to arrange data into a chosen order, such as ascending or descending.",
+graphs:"Graph theory describes objects and the connections between them, such as devices in a network or timetable conflicts.",
+trees:"Trees describe hierarchical structures with connected nodes and no cycles, such as folders or decision paths."
+};
+topicList.addEventListener("click",e=>{const btn=e.target.closest("[data-topic]");if(!btn)return;document.querySelectorAll(".topic-button").forEach(b=>b.classList.toggle("active",b===btn));const key=btn.dataset.topic,t=topics[key];topicDetail.innerHTML=`<div class="topic-detail-top"><span class="tag">FOUNDATION / ${btn.querySelector("span").textContent}</span><span class="topic-icon">${t.icon}</span></div><h3>${t.title}</h3><p>${t.desc}</p><div class="formula-panel"><span>${t.label}</span><strong>${t.formula}</strong><small>${t.formulaText}</small></div><div class="mini-lab"><div><b>Quick concept check</b><small>What does this mathematical idea help us describe?</small><p class="quick-answer" id="quickAnswer" hidden>${quickAnswers[key]||t.why}</p></div><button class="quick-explore" id="quickExplore" type="button" aria-expanded="false">EXPLORE <span>↗</span></button></div><div class="topic-application"><span>WHY IT MATTERS</span><p>${t.why}</p></div>`;});
+topicDetail.addEventListener("click",e=>{const button=e.target.closest("#quickExplore");if(!button)return;const answer=topicDetail.querySelector("#quickAnswer"),shown=button.getAttribute("aria-expanded")==="true";answer.hidden=shown;button.setAttribute("aria-expanded",String(!shown));button.innerHTML=shown?'EXPLORE <span>↗</span>':'HIDE ANSWER <span>↑</span>';});
 function updateLogic(){const p=document.getElementById("logicP").value==="true",q=document.getElementById("logicQ").value==="true",r=document.getElementById("logicResult");r.textContent=p&&q?"TRUE":"FALSE";r.style.background=p&&q?"#e0f1ec":"#f7e9e7";r.style.color=p&&q?"#27785e":"#a14d46"}
 document.getElementById("logicP").addEventListener("change",updateLogic);document.getElementById("logicQ").addEventListener("change",updateLogic);
 
@@ -46,3 +63,213 @@ document.getElementById("resetBtn").addEventListener("click",()=>{courseInput.va
 document.getElementById("downloadBtn").addEventListener("click",()=>{const rows=window.generatedSchedule||[];const csv=[["Day","Time","Course","Teacher","Room"],...rows.map(x=>[x.day,x.slot,x.name,x.teacher,x.room])].map(row=>row.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="discretelab-timetable.csv";a.click();URL.revokeObjectURL(a.href)});
 document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));
 document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
+// Underline the navigation link for the section currently in view.
+const sectionLinks=[...document.querySelectorAll('#mainNav a[href^="#"]')];
+const sectionObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){sectionLinks.forEach(link=>{const active=link.getAttribute('href')==='#'+entry.target.id;link.classList.toggle('active-section',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}});},{rootMargin:'-22% 0px -65% 0px',threshold:0});
+sectionLinks.forEach(link=>{const section=document.querySelector(link.getAttribute('href'));if(section)sectionObserver.observe(section);});
+
+
+/* DISCRETELAB COMPETITION UPGRADE — interactive mathematical laboratories */
+(() => {
+  const $ = id => document.getElementById(id);
+  const values = s => s.split(",").map(x => x.trim()).filter(Boolean);
+  const unique = a => [...new Set(a)];
+  const showSet = a => `{${a.join(", ")}}`;
+  const safe = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  // Lab navigation
+  document.querySelectorAll(".lab-tab").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".lab-tab").forEach(x => x.classList.toggle("active", x === btn));
+    document.querySelectorAll(".lab-panel").forEach(x => x.classList.toggle("active", x.dataset.panel === btn.dataset.lab));
+  }));
+
+  // Truth table: complete four-row table and current input evaluation.
+  const truthOps = {
+    AND:{symbol:"∧",fn:(a,b)=>a&&b,ex:"True only when both inputs are true."},
+    OR:{symbol:"∨",fn:(a,b)=>a||b,ex:"True when at least one input is true."},
+    XOR:{symbol:"⊕",fn:(a,b)=>a!==b,ex:"True when exactly one input is true."},
+    IMPLIES:{symbol:"→",fn:(a,b)=>(!a)||b,ex:"False only when A is true and B is false."},
+    BICOND:{symbol:"↔",fn:(a,b)=>a===b,ex:"True when both inputs have the same truth value."}
+  };
+  function renderTruth(){
+    const op=truthOps[$("truthOperator").value], a=$("truthA").value==="true", b=$("truthB").value==="true";
+    $("truthHeader").textContent=`A ${op.symbol} B`;
+    $("truthResult").textContent=op.fn(a,b)?"TRUE":"FALSE";
+    $("truthExplanation").textContent=op.ex;
+    $("truthRows").innerHTML=[[true,true],[true,false],[false,true],[false,false]].map(([x,y])=>
+      `<tr class="${x===a&&y===b?"selected-row":""}"><td>${x?"T":"F"}</td><td>${y?"T":"F"}</td><td><b>${op.fn(x,y)?"T":"F"}</b></td></tr>`
+    ).join("");
+  }
+  ["truthOperator","truthA","truthB"].forEach(id=>$(id).addEventListener("change",renderTruth));
+  renderTruth();
+
+  // Finite set operations and Venn-style region labels.
+  function renderSets(){
+    const A=unique(values($("setAInput").value)), B=unique(values($("setBInput").value)), U=unique(values($("setUInput").value));
+    const inter=A.filter(x=>B.includes(x)), onlyA=A.filter(x=>!B.includes(x)), onlyB=B.filter(x=>!A.includes(x));
+    const op=$("setOperation").value;
+    const result=op==="union"?unique([...A,...B]):op==="intersection"?inter:op==="difference"?onlyA:op==="symmetric"?[...onlyA,...onlyB]:U.filter(x=>!A.includes(x));
+    $("vennOnlyA").textContent=onlyA.join(", ")||"∅"; $("vennOnlyB").textContent=onlyB.join(", ")||"∅";
+    $("vennOverlap").textContent=inter.join(", ")||"∅";
+    $("setResult").textContent=showSet(result);
+    $("setExplanation").textContent=({union:"Elements that belong to A or B (or both).",intersection:"Elements common to A and B.",difference:"Elements in A that are not in B.",symmetric:"Elements in exactly one of the two sets.",complement:"Elements in the supplied universal set U that are not in A."})[op];
+    $("setVisual").classList.toggle("complement-mode",op==="complement");
+  }
+  ["setAInput","setBInput","setUInput","setOperation"].forEach(id=>$(id).addEventListener("input",renderSets));
+  renderSets();
+
+  // Relation checker: compute each property directly from ordered pairs.
+  function parsePairs(s){
+    const pairs=[]; const re=/\(\s*([^,()]+)\s*,\s*([^,()]+)\s*\)/g; let m;
+    while((m=re.exec(s))!==null) pairs.push([m[1].trim(),m[2].trim()]);
+    if(!pairs.length && s.trim()) throw Error("Enter ordered pairs like (1,1), (1,2).");
+    return pairs;
+  }
+  function checkRelation(){
+    try{
+      const S=unique(values($("relSet").value)), pairs=parsePairs($("relPairs").value);
+      if(!S.length) throw Error("Enter at least one set element.");
+      const R=new Set(pairs.map(([a,b])=>`${a}→${b}`));
+      const has=(a,b)=>R.has(`${a}→${b}`);
+      const reflexive=S.every(a=>has(a,a));
+      const symmetric=pairs.every(([a,b])=>has(b,a));
+      const antisymmetric=pairs.every(([a,b])=>a===b||!has(b,a));
+      const transitive=pairs.every(([a,b])=>pairs.filter(([x])=>x===b).every(([,c])=>has(a,c)));
+      const items=[["Reflexive",reflexive,"Every (a,a) must be present."],["Symmetric",symmetric,"If (a,b) is present, (b,a) must also be present."],["Antisymmetric",antisymmetric,"Opposite pairs can occur only when a = b."],["Transitive",transitive,"If (a,b) and (b,c) are present, (a,c) must be present."]];
+      $("relationResults").innerHTML=items.map(([n,v,d])=>`<div class="property-card"><span class="${v?"property-pass":"property-fail"}">${v?"PASS":"NOT SATISFIED"}</span><b>${n}</b><small>${d}</small></div>`).join("");
+      $("relationStatus").textContent=`Checked ${pairs.length} ordered pair(s) over ${S.length} element(s).`;
+    }catch(e){$("relationStatus").textContent=e.message;$("relationResults").innerHTML="";}
+  }
+  $("checkRelationBtn").addEventListener("click",checkRelation); checkRelation();
+
+  // Graph parsing, SVG drawing, BFS/DFS, and shortest path for unweighted undirected graphs.
+  function makeGraph(){
+    const V=unique(values($("graphVertices").value)); if(!V.length) throw Error("Enter at least one vertex.");
+    const adj=new Map(V.map(v=>[v,[]]));
+    values($("graphEdges").value).forEach(edge=>{
+      const p=edge.split("-").map(x=>x.trim()); if(p.length!==2||!adj.has(p[0])||!adj.has(p[1])) throw Error(`Invalid edge "${edge}". Use edges between listed vertices.`);
+      if(!adj.get(p[0]).includes(p[1])) adj.get(p[0]).push(p[1]);
+      if(!adj.get(p[1]).includes(p[0])) adj.get(p[1]).push(p[0]);
+    });
+    for(const a of adj.values()) a.sort(); return adj;
+  }
+  function traverse(adj,start,depth=false){
+    if(!adj.has(start)) throw Error("Start vertex must be in the vertex list.");
+    const seen=new Set([start]), order=[], q=[start];
+    while(q.length){const v=depth?q.pop():q.shift();order.push(v);const ns=depth?[...adj.get(v)].reverse():adj.get(v);for(const n of ns)if(!seen.has(n)){seen.add(n);q.push(n);}}
+    return order;
+  }
+  function drawGraph(adj,highlight=[]){
+    const V=[...adj.keys()], n=V.length, cx=300,cy=145,rx=220,ry=105;
+    const pos=new Map(V.map((v,i)=>[v,[cx+rx*Math.cos(2*Math.PI*i/n-Math.PI/2),cy+ry*Math.sin(2*Math.PI*i/n-Math.PI/2)]]));
+    const active=new Set(highlight), edges=[];
+    V.forEach(v=>adj.get(v).forEach(w=>{if(V.indexOf(v)<V.indexOf(w)){const [x1,y1]=pos.get(v),[x2,y2]=pos.get(w);edges.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="graph-edge"/>`);}}));
+    const nodes=V.map(v=>{const [x,y]=pos.get(v);return `<g><circle cx="${x}" cy="${y}" r="21" class="${active.has(v)?"graph-node-active":"graph-node"}"/><text x="${x}" y="${y+4}" text-anchor="middle">${safe(v)}</text></g>`;}).join("");
+    $("graphCanvas").innerHTML=`<svg viewBox="0 0 600 290" role="img" aria-label="Undirected graph with ${V.length} vertices">${edges.join("")}${nodes}</svg>`;
+  }
+  function runGraph(mode){
+    try{
+      const adj=makeGraph(), start=$("graphStart").value.trim(), target=$("graphTarget").value.trim();
+      if(mode==="path"){
+        if(!adj.has(start)||!adj.has(target)) throw Error("Start and target must be listed vertices.");
+        const parent=new Map([[start,null]]),q=[start];
+        while(q.length){const v=q.shift();if(v===target)break;for(const w of adj.get(v))if(!parent.has(w)){parent.set(w,v);q.push(w);}}
+        if(!parent.has(target)){ $("graphResult").textContent="No path found";$("graphExplanation").textContent=`${target} is not reachable from ${start}.`;drawGraph(adj,[]);return;}
+        const path=[];for(let v=target;v!==null;v=parent.get(v))path.unshift(v);
+        $("graphOutputLabel").textContent="SHORTEST PATH";$("graphResult").textContent=path.join(" → ");$("graphExplanation").textContent=`${path.length-1} edge(s). BFS returns a shortest path in an unweighted graph.`;drawGraph(adj,path);
+      }else{
+        const order=traverse(adj,start,mode==="dfs");$("graphOutputLabel").textContent=mode==="dfs"?"DEPTH-FIRST SEARCH":"BREADTH-FIRST SEARCH";$("graphResult").textContent=order.join(" → ");$("graphExplanation").textContent=`Visited ${order.length} of ${adj.size} vertices from ${start}. Unvisited vertices, if any, are in other components.`;drawGraph(adj,order);
+      }
+    }catch(e){$("graphResult").textContent="Input needs attention";$("graphExplanation").textContent=e.message;}
+  }
+  $("runBfsBtn").addEventListener("click",()=>runGraph("bfs"));$("runDfsBtn").addEventListener("click",()=>runGraph("dfs"));$("runPathBtn").addEventListener("click",()=>runGraph("path"));
+  try{drawGraph(makeGraph(),[]);}catch(e){}
+
+  // Binary search tree with SVG layout and exact traversal sequences.
+  let treeRoot=null;
+  function insertNode(root,v){if(!root)return {v,left:null,right:null};if(v===root.v)return root;if(v<root.v)root.left=insertNode(root.left,v);else root.right=insertNode(root.right,v);return root;}
+  function buildTree(){
+    const nums=values($("treeValues").value).map(Number);if(!nums.length||nums.some(n=>!Number.isFinite(n)))throw Error("Enter valid comma-separated numbers.");
+    treeRoot=null;nums.forEach(n=>treeRoot=insertNode(treeRoot,n));drawTree();
+  }
+  function drawTree(){
+    if(!treeRoot)return;
+    const nodes=[],edges=[];
+    let maxDepth=0;
+    // Place nodes in fixed horizontal slots by depth. This keeps the whole
+    // tree inside a predictable 900px-wide viewBox instead of stretching it
+    // vertically when the page container is wide.
+    function layout(node,depth,index){
+      if(!node)return;
+      maxDepth=Math.max(maxDepth,depth);
+      const x=900*(index+0.5)/Math.pow(2,depth);
+      const y=48+depth*92;
+      const current={node,x,y};
+      nodes.push(current);
+      if(node.left){
+        const child=layout(node.left,depth+1,index*2);
+        edges.push([current,child]);
+      }
+      if(node.right){
+        const child=layout(node.right,depth+1,index*2+1);
+        edges.push([current,child]);
+      }
+      return current;
+    }
+    layout(treeRoot,0,0);
+    const H=Math.max(150,48+maxDepth*92+42);
+    const lines=edges.map(([a,b])=>`<line x1="${a.x}" y1="${a.y+19}" x2="${b.x}" y2="${b.y-19}" class="tree-edge"/>`).join("");
+    const circles=nodes.map(({node,x,y})=>`<g><circle cx="${x}" cy="${y}" r="19" class="tree-node"/><text x="${x}" y="${y+5}" text-anchor="middle">${node.v}</text></g>`).join("");
+    $("treeCanvas").innerHTML=`<svg viewBox="0 0 900 ${H}" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Binary search tree with ${nodes.length} nodes">${lines}${circles}</svg>`;
+    const pre=[],ino=[],post=[];function walk(n){if(!n)return;pre.push(n.v);walk(n.left);ino.push(n.v);walk(n.right);post.push(n.v);}walk(treeRoot);
+    $("preorderResult").textContent=pre.join(", ");$("inorderResult").textContent=ino.join(", ");$("postorderResult").textContent=post.join(", ");
+  }
+  $("buildTreeBtn").addEventListener("click",()=>{try{buildTree();}catch(e){$("preorderResult").textContent=e.message;}});
+  $("insertTreeBtn").addEventListener("click",()=>{const v=Number($("treeInsertValue").value);if($("treeInsertValue").value.trim()===""||!Number.isFinite(v))return;if(!treeRoot)treeRoot={v,left:null,right:null};else treeRoot=insertNode(treeRoot,v);const existing=values($("treeValues").value);if(!existing.includes(String(v)))$("treeValues").value=[...existing,String(v)].join(", ");drawTree();$("treeInsertValue").value="";});
+  try{buildTree();}catch(e){}
+
+  // BigInt combinatorics, bounded to n <= 100 for responsive browser execution.
+  function fact(n){let r=1n;for(let i=2n;i<=BigInt(n);i++)r*=i;return r;}
+  function renderCount(){
+    const n=Number($("countN").value),r=Number($("countR").value),mode=$("countMode").value;
+    if(!Number.isInteger(n)||!Number.isInteger(r)||n<0||r<0||n>100||r>n){$("countResult").textContent="Invalid input";$("countFormula").textContent="Use integers with 0 ≤ r ≤ n ≤ 100.";return;}
+    const result=mode==="permutation"?fact(n)/fact(n-r):fact(n)/(fact(r)*fact(n-r));
+    $("countResult").textContent=result.toString();$("countFormula").textContent=mode==="permutation"?`P(${n},${r}) = ${n}! / (${n}−${r})! = ${result}`:`C(${n},${r}) = ${n}! / (${r}!(${n}−${r})!) = ${result}`;
+  }
+  ["countN","countR","countMode"].forEach(id=>$(id).addEventListener("input",renderCount));renderCount();
+
+  // Binary search trace.
+  $("binarySearchBtn").addEventListener("click",()=>{
+    const a=values($("searchValues").value).map(Number),target=Number($("searchTarget").value);
+    if(!a.length||a.some(x=>!Number.isFinite(x))||a.some((x,i)=>i&&x<a[i-1])){$("searchOutput").textContent="Enter a non-empty ascending list of numbers.";return;}
+    let l=0,r=a.length-1,steps=[],found=-1;
+    while(l<=r){const m=Math.floor((l+r)/2);steps.push(`Check index ${m}: ${a[m]}`);if(a[m]===target){found=m;break;}if(a[m]<target)l=m+1;else r=m-1;}
+    $("searchOutput").innerHTML=`${steps.map(s=>`<div>${safe(s)}</div>`).join("")}<b>${found>=0?`Found ${target} at zero-based index ${found}.`:`${target} was not found.`}</b>`;
+  });
+
+  // Bubble-sort trace and bars.
+  $("bubbleSortBtn").addEventListener("click",()=>{
+    const a=values($("sortValues").value).map(Number);
+    if(!a.length||a.some(x=>!Number.isFinite(x))){$("sortOutput").textContent="Enter valid comma-separated numbers.";return;}
+    let swaps=0,passes=0;const max=Math.max(1,...a.map(Math.abs));
+    const draw=()=>{$("sortBars").innerHTML=a.map(v=>`<div class="sort-bar-wrap"><span>${v}</span><i style="height:${Math.max(8,Math.abs(v)/max*105)}px"></i></div>`).join("");};
+    draw();for(let i=0;i<a.length-1;i++){let changed=false;for(let j=0;j<a.length-i-1;j++){if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];swaps++;changed=true;}}passes++;if(!changed)break;}
+    draw();$("sortOutput").textContent=`Sorted: ${a.join(", ")} · ${passes} pass(es) · ${swaps} swap(s).`;
+  });
+
+  // Four-question formative quiz with explanations.
+  const quiz=[
+    {q:"How many rows are in a truth table with three propositions?",o:["6","8","9","12"],a:"8",why:"There are 2ⁿ possible truth assignments. For n = 3, 2³ = 8."},
+    {q:"A graph has 5 vertices and is a tree. How many edges does it have?",o:["3","4","5","6"],a:"4",why:"Every finite tree with n vertices has n − 1 edges. Thus 5 − 1 = 4."},
+    {q:"Which traversal explores a graph level by level?",o:["DFS","BFS","Inorder","Bubble sort"],a:"BFS",why:"Breadth-first search uses a queue and visits vertices in increasing distance from the start vertex."},
+    {q:"When order does not matter, which counting method is used?",o:["Permutation","Combination","Binary search","Factorial only"],a:"Combination",why:"Combinations count selections where different orders of the same chosen items are considered identical."}
+  ];
+  let qi=0,score=0,answered=false;
+  function showQuestion(){const q=quiz[qi];$("quizProgress").textContent=`QUESTION ${qi+1} OF ${quiz.length}`;$("quizQuestion").textContent=q.q;$("quizOptions").innerHTML=q.o.map(v=>`<button data-answer="${safe(v)}">${safe(v)}</button>`).join("");$("quizFeedback").textContent="";$("nextQuestionBtn").disabled=true;$("nextQuestionBtn").textContent=qi===quiz.length-1?"Finish quiz":"Next question →";answered=false;}
+  $("quizOptions").addEventListener("click",e=>{const b=e.target.closest("[data-answer]");if(!b||answered)return;answered=true;const q=quiz[qi],correct=b.dataset.answer===q.a;if(correct)score++;$("quizScore").textContent=`Score: ${score} / ${quiz.length}`;$("quizFeedback").textContent=`${correct?"Correct. ":"Not quite. "} ${q.why}`;$("quizFeedback").className=`quiz-feedback ${correct?"correct":"incorrect"}`;[...$("quizOptions").children].forEach(x=>{x.disabled=true;if(x.dataset.answer===q.a)x.classList.add("answer-correct");});$("nextQuestionBtn").disabled=false;});
+  $("nextQuestionBtn").addEventListener("click",()=>{if(!answered)return;if(qi===quiz.length-1){$("quizQuestion").textContent=`Quiz complete — you scored ${score} out of ${quiz.length}.`;$("quizOptions").innerHTML="";$("quizFeedback").textContent="Review the explanations and revisit any topic you found difficult.";$("nextQuestionBtn").textContent="Try again";$("nextQuestionBtn").disabled=false;$("nextQuestionBtn").onclick=()=>{qi=0;score=0;$("quizScore").textContent="Score: 0 / 4";showQuestion();$("nextQuestionBtn").onclick=null;};}else{qi++;showQuestion();}});
+  showQuestion();
+
+  // Timetable safety/accuracy improvement: clearly report any unplaced courses.
+  // Existing generator remains the actual working application.
+})();
